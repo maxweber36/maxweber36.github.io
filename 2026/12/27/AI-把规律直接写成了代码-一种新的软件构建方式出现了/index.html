@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="阿犇">
+
+
+    <meta name="subtitle" content="YOLO：You Only Live Once">
+
+
+
+
+
+
+<title>AI 把规律直接写成了代码：一种新的软件构建方式出现了 | 阿犇的自留地</title>
+
+
+
+    <link rel="icon" href="/images/favicon.ico">
+
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+</style>
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/menu.js"></script>
+    
+
+
+
+
+
+
+
+
+
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?69a92b8e30c4319fa76518832c395291";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="阿犇的自留地" type="application/atom+xml">
+</head>
+  <body>
+    <div class="mask-border">
+    </div>
+
+    <div class="wrapper">
+
+      <div class="header">
+  <div class="flex-container">
+    <div class="header-inner">
+      <div class="site-brand-container">
+        <a href="/">
+          
+            <img class="logo-img" src="/images/avatar.png" alt="logo_image">
+          
+        </a>
+      </div>
+      <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
+        Menu
+      </div>
+      <nav class="site-nav">
+        <ul class="menu-list">
+          
+            
+              <li class="menu-item">
+                <a href="/">主页</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/archives/">我的博客</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/categories/project/">我都做了啥</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/about/">关于我</a>
+              </li> 
+                   
+          
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="/js/menu.js"></script>
+
+
+      <div class="main">
+        <div class="flex-container">
+          <article id="post">
+
+  
+    <div class="post-head">
+    <div class="post-info">
+        <div class="tag-list">
+            
+                
+                    <span class="post-tag">
+                        <a href="/tags/%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/">
+                            技术总结
+                        </a>
+                    </span>    
+                
+                    <span class="post-tag">
+                        <a href="/tags/AI%E5%BA%94%E7%94%A8/">
+                            AI应用
+                        </a>
+                    </span>    
+                           
+            
+        </div>
+        <div class="post-title">
+            
+            
+                AI 把规律直接写成了代码：一种新的软件构建方式出现了
+            
+            
+        </div>
+        <span class="post-date">
+            12月 27, 2026
+        </span>
+    </div>
+    <div class="post-img">
+        
+            <div class="h-line-primary"></div>
+              
+    </div>
+</div>
+    <div class="post-content">
+    <p>以前在我脑子里，「下围棋、认图片」这类事，天然该交给神经网络或大模型。普通代码就是写死规则，哪干得了这个。</p>
+<p>这两天读了 Jiayi Weng 的两篇文章《Learning Beyond Gradients》和《Beating Neural Nets with Code》，最震到我的不是某个模型又考了多少分，而是：<strong>软件的逻辑从哪来，正在多出一条全新的路。</strong> 过去「写软件」和「训练智能」是两件事，现在 AI 可以在大量试错里把规律找出来，直接写成普通代码。作为一个经常起产品、关产品的独立开发者，这让我开始重新想自己做软件的方式。</p>
+<h2 id="一、让我震到的两组实验：不用神经网络，代码自己赢"><a href="#一、让我震到的两组实验：不用神经网络，代码自己赢" class="headerlink" title="一、让我震到的两组实验：不用神经网络，代码自己赢"></a>一、让我震到的两组实验：不用神经网络，代码自己赢</h2><p>第一篇里作者用 Codex（gpt-5.4）写规则代码玩打砖块，提出了「启发式学习」：不改模型内部的权重参数，而是让 AI 看回放、改代码、加测试、记结果，一轮轮养一套程序。第二篇换上了新模型，把这套做法推到了我原本不信的地方：</p>
+<ul>
+<li><strong>围棋</strong>：第二篇用的是 6.3 Astra（推理档位 max）。先让模型直接跟围棋 AI（Pachi 500）下十九路，32 盘只赢 6 盘，胜率 18.75%。改成让 6.3 Astra 从零写一个下棋程序，自己跟自己下、改代码，迭代 300 轮后把模型关掉。程序约 2000 行 C++，再跟同一个对手下 512 盘，赢了 384 盘，胜率 75%，运行时一个 token 都不用烧。这 2000 行并不是写死了所有棋路，而是让它先自己跟自己下了 36,000 盘棋，把不同棋形下的落点分数、应对上一手的统计和判断归谁的决策树，攒成一份约 35 MB 的数据文件。代码是骨架，试出来的经验存在这张表里。</li>
+<li><strong>认图片</strong>：在第一篇里，作者还说「想不出怎么用纯代码解决 ImageNet（一个大型图片分类测试）」。半年后，作者让 6.2 Astra 和 6.3 Astra（都开 max 档）从零写分类器，完全不用神经网络。6.2 版准确率 59.3%，6.3 版达到 66.0%——都超过了著名神经网络 AlexNet（56.5%，TorchVision 版测得），6.3 版离后来的 ResNet-18（69.8%）差不到 4 个百分点。</li>
+</ul>
+<p>不利的数据也得放上来：这个围棋程序遇到更强的对手 KataGo，胜率只有 12.5%；那套图片分类方法换到另外四个视觉任务——给服饰分类、从 20 个字里认字、把街景画面分块、估算照片里的远近——也都没赢过神经网络。</p>
+<p>所以我震惊的不是「代码包打天下」，而是这个数字背后的推论：<strong>纯代码做到的事，上限取决于写代码的 AI 有多强。</strong> 围棋半年前的 Python 没有什么变化，变的是写代码的模型；连作者自己都在反思，半年前他测到的到底是方法的上限，还是当时模型的上限。ImageNet 的 66.0% 不是一个孤立的分数新闻，它是在说：以前必须靠神经网络去学的东西，现在 AI 可以直接写成普通程序。</p>
+<h2 id="二、新范式新在哪：模型造逻辑，软件跑逻辑"><a href="#二、新范式新在哪：模型造逻辑，软件跑逻辑" class="headerlink" title="二、新范式新在哪：模型造逻辑，软件跑逻辑"></a>二、新范式新在哪：模型造逻辑，软件跑逻辑</h2><p>我把两篇放在一起看，觉得「新范式」新在三个地方。</p>
+<p>第一，<strong>软件逻辑的第三个来源出现了</strong>。过去软件的行为只有两个来源：人提前把规则想清楚、写进代码；或者靠数据训练出神经网络，让参数去算结果。现在多了第三个来源：AI 在建造阶段反复试错，把有效的规则找出来，直接写成可读的代码。它甚至不只写一个判断函数，而是连状态读取、测试、历史记录和错误复盘机制一起搭出来。</p>
+<p>第二，<strong>模型的位置变了，从运行时挪到了建造期</strong>。围棋实验最说明问题：同一个模型，每步临场替自己下棋，胜率不到两成；让它把想明白的东西沉进一个程序里，造完程序自己下，胜率到了 75%，而且运行时连 token 都不烧。经验不再藏在神经网络黑盒权重里，而是明摆着写在代码、规则和统计表里——能读、能改、能做回归测试，错了能顺着代码找到地方。当然，改代码也会修出新毛病，所以这套方法里有一条铁律：旧能力必须变成测试和回归检查护住，不能只往上堆补丁，最后堆成没人敢动的代码。</p>
+<p>第三，<strong>这套方法的天花板，变成了写代码 AI 的能力</strong>。以前一个复杂任务值不值得手写规则，取决于人养不养得起。作者有个很形象的说法：过去规则维护太贵，像手工纺纱，规模一大成本就压死人；AI 写代码把维护成本打下来了。随着模型变强，以前「写不出来」的任务会一个个变成「代码已经能写到不错的水平」，边界是跟着模型移动的。</p>
+<h2 id="三、照到做产品上：把智能从运行时挪回建造期"><a href="#三、照到做产品上：把智能从运行时挪回建造期" class="headerlink" title="三、照到做产品上：把智能从运行时挪回建造期"></a>三、照到做产品上：把智能从运行时挪回建造期</h2><p>把这个新范式放到我自己的独立开发上，最先被推翻的是一个默认动作：过去做产品觉得哪里智能不够，就让大模型在运行时顶上去。现在我多了一个判断——<strong>能沉淀成代码的规律，尽量让 AI 在建造和迭代期试出来、写进普通程序里。</strong> 运行时多跑普通软件，快、便宜、可复现；模型留在负责试错、写规则、看反馈的那一头。</p>
+<p>但产品的试错没法像围棋那样随便重来，真实用户的时间不能重开，反馈慢、噪声大。所以昨天跟 AI 讨论时，我们把闭环拆成了两层：AI 先在评测任务集上改代码、跑测试，跑得快也不怕错；跑出来的版本再小范围给真人用，每次真实失败回来都变成一道新测试题。人只守不能撤回的闸门——改文案、调交互交给 AI，改价、花钱、全量发布必须人批。</p>
+<p>这套「AI 替我写规则」的循环能不能转，全压在评测任务集上。这点我在 MagicBook（魔法绘本）里踩过：故事完全由 AI 生成，每次都不一样，改一版提示词后质量是变好还是变差，抽看两三篇根本说不清。所以我专门建了一套绘本故事评测集，每次迭代拿它量一遍。放到新范式里看，<strong>私有评测集就是 AI 写规则时的靶子</strong>——靶子不准，试出来的代码就会跑偏。</p>
+<p>要说清楚：绘本评测集是我真做过的；上面这套用评测集驱动 AI 写产品规则的闭环，目前还只是讨论出来的想法，没拿真产品跑过。接下来我想试着把它在一个产品上真正转一圈，看能不能跑通。</p>
+<h2 id="四、最后，我对新范式的判断"><a href="#四、最后，我对新范式的判断" class="headerlink" title="四、最后，我对新范式的判断"></a>四、最后，我对新范式的判断</h2><p>软件不只是把人写死的规则交给机器跑，也不只靠神经网络在运行时算答案。它还可以是一套在建造期被 AI 反复试错改出来、把验证过的规律留在普通代码里的系统。</p>
+<p>作者的终点判断更大胆：如果代码和规则的表示能力足够，他推测「智能」本身也能大量以代码形态存在，甚至不完全依赖神经网络。这个推测离今天的现实还有距离——至少 KataGo 和那四个视觉任务还在提醒边界。但在软件工程这一层，变化已经发生了：<strong>以前问「这个程序该怎么写」，只有人自己想和让模型现场答两种问法；现在多了一种问法——让 AI 去试，把试出来的答案写成代码留下来。</strong></p>
+<p>对我做独立开发来说，以后做一个 AI 产品时，除了问「这一步调用哪个模型」，还要多问一句：这一步能不能让 AI 先把规律试出来，写进普通代码里？</p>
+<p>两篇原文：</p>
+<ul>
+<li>《Learning Beyond Gradients》：<a target="_blank" rel="noopener" href="https://trinkle23897.github.io/learning-beyond-gradients/#zh">https://trinkle23897.github.io/learning-beyond-gradients/#zh</a></li>
+<li>《Beating Neural Nets with Code》：<a target="_blank" rel="noopener" href="https://trinkle23897.github.io/beating-neural-nets/">https://trinkle23897.github.io/beating-neural-nets/</a></li>
+</ul>
+
+</div> 
+
+<script>
+function detectTaskList() {
+  var taskListObjects = document.getElementsByTagName("input");
+  for (var i = 0; i < taskListObjects.length; i++) {
+    var par = taskListObjects[i].parentNode;
+    par.classList.add("task-list-item");
+    par.parentNode.classList.add("task-list");
+  }
+}
+
+function detectBlockTable() {
+  var tableListObjects = document.getElementsByTagName("thead");
+  for (var i = 0; i < tableListObjects.length; i++) {
+    var par = tableListObjects[i].parentNode;
+    par.classList.add("block-table");
+  }
+}
+
+function detectors(){
+  detectTaskList();
+  detectBlockTable();
+}
+
+window.onload = detectors;
+</script>
+    <div class="post-footer">
+    <div class="h-line-primary"></div>
+    <nav class="post-nav">
+        <div class="prev-item">
+           
+        </div>
+        <div class="next-item">
+            
+                <div class="icon arrow-right"></div>
+                <div class="post-link">
+                  <a href="/2026/12/14/AI-%E6%97%B6%E4%BB%A3-%E5%81%9A%E4%BA%8B%E6%83%85%E6%9C%80%E9%87%8D%E8%A6%81%E7%9A%84%E6%98%AF%E8%8A%B1%E5%9C%A8%E5%8F%AF%E4%BB%A5%E8%8E%B7%E5%BE%97%E6%9C%89%E6%95%88%E5%8F%8D%E9%A6%88%E7%9A%84%E5%9C%B0%E6%96%B9/">Next</a>  
+                </div>  
+            
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="post-comment">
+
+     
+
+     
+    
+    
+
+</div>
+     
+  
+</article>
+        </div>
+      </div>
+      
+      <div class="footer">
+    <div class="flex-container">
+        <div class="footer-text">
+            
+            
+                阿犇 | 
+            
+            
+                Powered by <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> & <a target="_blank" rel="noopener" href="https://github.com/zoeingwingkei/frame/">Frame</a>
+                
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+    
+
+  </body>
+</html>
